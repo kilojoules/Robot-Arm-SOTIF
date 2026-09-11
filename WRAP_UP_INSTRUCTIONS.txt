@@ -1,0 +1,215 @@
+HOW TO TURN OUR AIAA SCITECH ABSTRACT INTO THE FULL PAPER
+==========================================================
+
+Starting point:  Our AIAA SciTech Abstract
+                 (/Users/julianquick/Downloads/AIAA_2027_Sotif-1.pdf, 7 pages)
+Data and code:   https://github.com/kilojoules/Robot-Arm-SOTIF
+                 (this folder; all file paths below are relative to it)
+
+Our AIAA SciTech Abstract ends with two promises for the full paper
+(Section V, last paragraph):
+  (1) compare frozen vs. end-to-end fine-tuned ResNet architectures, and
+  (2) use adversarial methods to find worst-case scenarios.
+Both experiments have now been run and their outputs live in this repo. The
+full paper is mostly: keep the abstract's framework and LOO results, add
+these two studies, and fix the one claim the new data no longer support.
+
+
+STEP 1. Replace the "-0.62 vs 0.90" motivating result (Section IV, para 1)
+--------------------------------------------------------------------------
+Our AIAA SciTech Abstract opens its Results with: the end-to-end CNN scored
+Spearman -0.62 on held-out rain while the frozen ResNet scored 0.90, and
+says "in the full study we will disentangle the effects of architecture and
+pretraining". That comparison used a different architecture (a 4-block CNN
+with 405,889 parameters) and a single train/test split, so it mixed
+architecture, pretraining, and freezing together.
+
+What to do: delete that paragraph, or shrink it to one sentence saying a
+preliminary comparison motivated the controlled study below. Do not carry
+the -0.62 number into the full paper.
+
+
+STEP 2. Add the frozen / fine-tuned / from-scratch controlled study
+--------------------------------------------------------------------
+This delivers promise (1). Everything is already written; you mostly paste.
+
+Files to use:
+  https://github.com/kilojoules/Robot-Arm-SOTIF/blob/main/results/causal_proxy/PAPER_DRAFT.md
+      Methods, Results, and Discussion paragraphs in academic voice. Paste
+      into the paper and convert markdown to LaTeX.
+  https://github.com/kilojoules/Robot-Arm-SOTIF/blob/main/results/causal_proxy/FINDINGS.md
+      The summary table and three caveats. Use the table verbatim.
+  THE HEADLINE FIGURE: held-out corruption AUROC vs. number of training
+  images, one line per treatment (frozen / fine-tuned / from-scratch),
+  error bars = std over 3 seeds. Drop it in as-is.
+      PNG: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/causal_auroc_vs_data.png
+      PDF: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/causal_auroc_vs_data.pdf
+  COMPANION FIGURE: retained ImageNet AUC vs. number of training images.
+  Shows fine-tuning's gain comes from overwriting the pretrained features.
+  Can be a second figure or a subpanel of the first.
+      PNG: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/causal_forgetting.png
+      PDF: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/causal_forgetting.pdf
+  Script that makes both (reads the raw JSONs, so numbers cannot drift):
+      https://github.com/kilojoules/Robot-Arm-SOTIF/blob/main/gbar/plot_causal_figures.py
+  results/causal_proxy/causal_sweep_n{30,100,300,1000}.28795265.json
+      Raw per-seed, per-fold numbers, if a reviewer asks.
+  gbar/stage_c_corruption_transfer.py, gbar/plot_crossover.py
+      The scripts that produced it. Name them in a reproducibility note.
+
+What the new section must say clearly:
+  - Same ResNet-18 and same 32,897-parameter head as in the abstract, same
+    nine corruption families, same leave-one-corruption-out protocol, same
+    Spearman rho and AUROC metrics. Only the backbone treatment changes:
+    frozen, fine-tuned end-to-end, or trained from scratch.
+  - It was run on natural images (STL-10) rather than the SAPIEN robot
+    frames, because the SAPIEN 2.2.2 renderer no longer runs on current GPU
+    drivers and the original frame data was not preserved. Say this
+    plainly; it is a proxy for the representation question, not a re-run
+    of the robot study.
+  - 3 seeds x 4 training-set sizes (n = 30, 100, 300, 1000).
+  - A feature-drift probe: re-attach the original ImageNet classifier to
+    each trained backbone and score it on ImageNette. This measures how
+    far each treatment moves the representation.
+
+The table to insert (held-out AUROC, mean +/- std over 3 seeds):
+
+    n_train  frozen         fine-tuned     from-scratch   fine-tuned: retained ImageNet AUC
+    30       0.713+-0.004   0.702+-0.013   0.604+-0.029   0.975
+    100      0.723+-0.002   0.761+-0.016   0.569+-0.035   0.765
+    300      0.736+-0.005   0.814+-0.007   0.651+-0.010   0.624
+    1000     0.731+-0.002   0.888+-0.008   0.690+-0.022   0.538
+
+    Footnote: frozen retains ImageNet AUC 0.997 at every size; from-scratch
+    stays at chance (0.50); the untouched pretrained model scores 0.998.
+
+    Caption note for the figure: the x-axis is training IMAGES (STL-10),
+    not robot episodes. Say so in the caption so nobody reads it as the
+    robot study.
+
+The three takeaways to write:
+  1. Pretraining is essential. From-scratch is worst everywhere and its
+     backbone never learns transferable features.
+  2. The frozen-vs-fine-tuned gap depends on data. Frozen matches or beats
+     fine-tuning at n = 30; fine-tuning pulls ahead as data grows, with the
+     crossover near n = 50-100.
+  3. Fine-tuning gains detection accuracy by forgetting. Its retained
+     ImageNet AUC falls from 0.975 to 0.538 while frozen keeps 0.997.
+
+Keep the caveats from FINDINGS.md: the n = 30 frozen win is within one
+standard deviation, so the robust statement is the trend; rho is noisy
+here and AUROC is the reliable metric.
+
+
+STEP 3. Reword the "frozen features are what transfer" claim
+-------------------------------------------------------------
+Our AIAA SciTech Abstract says in the abstract, the contributions list
+(item 3), and the conclusion (para 2) that the frozen pretrained features
+are what make the monitor robust. The controlled study only supports a
+narrower version: pretrained features are necessary, and in the low-data
+regime typical of safety-monitor training, freezing them is at least as
+good as fine-tuning and preserves the general representation that
+fine-tuning erodes. With enough data, fine-tuning detects held-out
+corruptions better.
+
+Suggested wording, used consistently in abstract, contributions, and
+conclusion:
+  "pretrained ImageNet features, kept frozen in the data-limited regime,
+   enable a 33K-parameter head to predict failure under unseen corruptions"
+
+Do NOT claim that a model pretrained on more data generalizes to more
+unknown hazards. Only one pretrained backbone (ResNet-18, ImageNet-1k) was
+tested, so that claim is not supported. See "Optional" below if you want
+to earn it.
+
+
+STEP 4. Add the adversarial safe-operating-envelope study
+----------------------------------------------------------
+This delivers promise (2). CMA-ES was used to search occlusion parameters
+for the worst-case success rate at each budget level, for fingerprint and
+glare occlusion, on the WidowX put-eggplant-in-basket task with
+InternVLA-M1.
+
+Files to use:
+  camera_occlusion/results/envelope_eggplant_internvla/
+      Raw envelope outputs (adversarial vs. random success rate per budget).
+  adversarial_dust/run_envelope.py, adversarial_dust/optimizer.py
+      The CMA-ES search code.
+  configs/envelope_eggplant_internvla*.yaml
+      The exact settings used.
+
+What to write:
+  - Method: CMA-ES minimizes the success rate over occlusion parameters at
+    a fixed budget; compare against random parameter draws at the same
+    budget. Classify each (occlusion, budget) cell as safe / marginal /
+    unsafe using success-rate thresholds (0.95 and 0.70 were used).
+  - Result table: budget x {adversarial SR, random SR, zone} for fingerprint
+    and glare. Read the numbers from the results folder above; do not type
+    them from memory.
+  - Two observations: adversarial SR is consistently below random SR (so
+    random testing overstates robustness), and the envelope is not
+    monotone in budget (placement matters as much as coverage).
+  - Explain why this task and not the coke-can task: the eggplant task has
+    a wider range of failure rates under occlusion.
+  - Tie it back to SOTIF: the envelope moves conditions into "known
+    unsafe"; the LOO monitor covers "unknown unsafe". Our AIAA SciTech
+    Abstract already frames it this way in Section II; extend that
+    paragraph.
+  - Limitation: only two of the nine corruption families have envelopes.
+
+
+STEP 5. Add the calibration result (short, but reviewers will ask)
+-------------------------------------------------------------------
+Our AIAA SciTech Abstract's Fig. 3 shows predictions sit below the
+diagonal ("risk-averse"). Quantify that with the pooled expected
+calibration error, ECE = 0.243, from results/safety_predictor/
+evaluation_results_v4.json, and the reliability diagram
+paper/figures/reliability_pooled.png. State that the monitor ranks well
+(rho = 0.79) but is only modestly calibrated, so probability outputs
+should be recalibrated before being used as numeric thresholds.
+
+
+STEP 6. Cross-check every number against the repo
+--------------------------------------------------
+README.md is the current source of truth. Numbers to verify:
+  - LOO per-type table (rain rho 1.000 / AUROC 0.981, defocus 0.894 /
+    0.973, dust 0.783 / 0.943, motion blur 0.707 / 1.000, low-light
+    0.707 / 1.000, fingerprint lowest)  -> results/loo_analysis_v3/loo_summary.json
+  - Mean rho = 0.79 +/- 0.12 and mean AUROC = 0.92 +/- 0.13 are over the
+    SIX corruption types that produce measurable failures, not all nine.
+    Our AIAA SciTech Abstract says "across all corruption types that led to
+    failures"; keep that qualifier everywhere the means appear.
+  - Fig. 4 reliability forecaster: Pearson 0.85, Spearman 0.82, n = 6.
+    Source figure is docs/figures/... / paper/figures/ood_predictability.png.
+  - Clean success rate 50/50 on the coke-can task.
+
+
+STEP 7. Housekeeping
+--------------------
+  - Move the reference list from the abstract's 14 entries to the fuller
+    set in paper/references.bib (21 entries, includes ImageNet-C, CMA-ES,
+    ISO 21448, SimplerEnv, ResNet). Run the citation checker on it:
+        /check-refs paper/references.bib
+    Reference [10] and [12] in Our AIAA SciTech Abstract are the same
+    paper (Agia et al., CoRL 2024) cited twice; merge them.
+  - Add a code and data availability line pointing to
+    https://github.com/kilojoules/Robot-Arm-SOTIF.
+  - Update the AI Use Disclosure if the venue requires it.
+  - Update gbar/README.md so its runbook no longer says the render smoke
+    test is "in progress"; note that stage_c_corruption_transfer.py is what
+    produced the published control. A reviewer following the repo will
+    otherwise be confused.
+
+
+OPTIONAL, if there is GPU time
+-------------------------------
+  - Backbone breadth sweep. To support the intuitive claim that a model
+    that has "seen more" handles more unknown hazards, rerun
+    gbar/stage_c_corruption_transfer.py frozen-only with two or three
+    backbones of increasing pretraining breadth (ResNet-18 ImageNet-1k,
+    ResNet-50 ImageNet-1k, a CLIP or DINOv2 ViT) at n = 30 and n = 100. If
+    held-out AUROC rises with pretraining breadth, that becomes a real
+    finding and probably the most interesting figure in the paper.
+  - Classical baselines. run_safety_predictor.py --run-baselines evaluates
+    BRISQUE, NIQE, and an autoencoder under the same LOO protocol. One
+    non-CNN reference point is the most common reviewer request.
+  - Envelopes for the remaining seven corruption families.
