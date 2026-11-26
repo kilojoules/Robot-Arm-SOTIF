@@ -56,6 +56,24 @@ Files to use:
   gbar/stage_c_corruption_transfer.py, gbar/plot_crossover.py
       The scripts that produced it. Name them in a reproducibility note.
 
+  DEPTH SWEEP (optional robustness paragraph or appendix figure): the same
+  three treatments repeated for ResNet-18/34/50/101 (all ImageNet-1k V1
+  weights), n = 30/100/300/1000, 3 seeds. Shows the frozen-vs-fine-tuned
+  picture holds at every depth: frozen plateaus rise ~0.05 with depth and
+  are flat in n; fine-tuned gains from both and peaks at ResNet-50
+  (0.919 at n=1000, ResNet-101 0.906); scratch is near chance for
+  ResNet-50/101. Retained ImageNet AUC after fine-tuning converges to
+  0.52-0.56 at n=1000 for every depth, so depth does not protect the
+  pretrained features.
+      PNG: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/depth_auroc_vs_data.png
+      PDF: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/depth_auroc_vs_data.pdf
+      PNG: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/depth_forgetting.png
+      PDF: https://raw.githubusercontent.com/kilojoules/Robot-Arm-SOTIF/main/docs/figures/depth_forgetting.pdf
+      Script: https://github.com/kilojoules/Robot-Arm-SOTIF/blob/main/gbar/plot_depth_figures.py
+      Raw JSONs: results/causal_depth/ (frozen, finetune) and
+                 results/causal_depth_scratch/ (scratch); run with
+                 gbar/run_depth_sweep.sh (--backbone flag added to stage_c).
+
 What the new section must say clearly:
   - Same ResNet-18 and same 32,897-parameter head as in the abstract, same
     nine corruption families, same leave-one-corruption-out protocol, same

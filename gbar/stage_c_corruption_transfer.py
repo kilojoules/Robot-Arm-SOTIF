@@ -81,18 +81,77 @@ def corrupt(img, name, budget, rng, ts):
     return m.apply(img, m.get_random_params(rng), timestep=ts)
 
 
+# --- parallel corruption -------------------------------------------------------
+# apply() is deterministic given (params, timestep), so random draws stay
+# sequential on the main process (bit-identical to the serial version) and only
+# the expensive apply() is farmed out to a process pool.
+_POOL = None
+
+
+def _worker_init():
+    # One thread per worker: on a many-core host each worker would otherwise
+    # spawn hundreds of BLAS/OpenCV/torch threads and exhaust the pid limit.
+    import cv2
+    cv2.setNumThreads(1)
+    try:
+        torch.set_num_threads(1)
+    except Exception:
+        pass
+
+
+def _apply_job(job):
+    name, budget, params, ts, img = job
+    return make_corruption(name, budget).apply(img, params, timestep=ts)
+
+
+def _pool():
+    global _POOL
+    if _POOL is None:
+        import multiprocessing as mp, os
+        for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+            os.environ.setdefault(v, "1")          # inherited by spawned workers
+        n = int(os.environ.get("CORRUPT_WORKERS", 0)) or min(16, max(1, len(os.sched_getaffinity(0)) - 1))
+        _POOL = mp.get_context("spawn").Pool(n, initializer=_worker_init)
+        print(f"corruption pool: {n} workers", flush=True)
+    return _POOL
+
+
+def corrupt_many(imgs, names, budgets, rng, ts0):
+    """Corrupt imgs[i] with names[i] at budgets[i]; returns (list, next_ts)."""
+    jobs, ts = [], ts0
+    for img, name, b in zip(imgs, names, budgets):
+        m = make_corruption(name, b)
+        jobs.append((name, b, m.get_random_params(rng), ts, img)); ts += 1
+    out = _pool().map(_apply_job, jobs, chunksize=max(1, len(jobs) // (4 * _pool()._processes)))
+    return out, ts
+
+
 def preprocess(imgs_uint8):
     x = np.stack(imgs_uint8).astype(np.float32) / 255.0
     x = (x - IMAGENET_MEAN) / IMAGENET_STD
     return torch.from_numpy(x.transpose(0, 3, 1, 2))
 
 
+BACKBONES = {  # torchvision V1 ImageNet-1k weights for every depth (same recipe family)
+    "resnet18": (models.resnet18, models.ResNet18_Weights.IMAGENET1K_V1),
+    "resnet34": (models.resnet34, models.ResNet34_Weights.IMAGENET1K_V1),
+    "resnet50": (models.resnet50, models.ResNet50_Weights.IMAGENET1K_V1),
+    "resnet101": (models.resnet101, models.ResNet101_Weights.IMAGENET1K_V1),
+    "resnet152": (models.resnet152, models.ResNet152_Weights.IMAGENET1K_V1),
+}
+
+
+def make_backbone(name, pretrained=True):
+    ctor, w = BACKBONES[name]
+    return ctor(weights=w if pretrained else None)
+
+
 class Net(nn.Module):
-    """Same architecture as the paper's monitor: ResNet-18 + 512->64->1 head."""
-    def __init__(self, freeze, pretrained):
+    """Same architecture as the paper's monitor: ResNet + feat->64->1 head.
+    feat = 512 for resnet18/34, 2048 for resnet50+ (head size reported in output)."""
+    def __init__(self, freeze, pretrained, backbone="resnet18"):
         super().__init__()
-        w = models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
-        base = models.resnet18(weights=w)
+        base = make_backbone(backbone, pretrained)
         feat = base.fc.in_features
         base.fc = nn.Identity()
         if freeze:
@@ -120,13 +179,15 @@ def train(model, X, y, device, epochs, lr):
                                 {"params": model.head.parameters(), "lr": lr}])
     else:                                                            # frozen
         opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr)
-    yt = torch.from_numpy(y.astype(np.float32))
+    # Whole fold resident on the GPU: per-batch host->device copies were the
+    # bottleneck (54 s/fold vs 4 s of corruption). Shuffle order is unchanged.
+    X = X.to(device); yt = torch.from_numpy(y.astype(np.float32)).to(device)
     idx = np.arange(len(X))
     for _ in range(epochs):
         np.random.shuffle(idx)
         for i in range(0, len(idx), 32):
-            b = idx[i:i + 32]
-            xb, yb = X[b].to(device), yt[b].to(device).unsqueeze(1)
+            b = torch.from_numpy(idx[i:i + 32]).to(device)
+            xb, yb = X[b], yt[b].unsqueeze(1)
             opt.zero_grad(); crit(model(xb), yb).backward(); opt.step()
 
 
@@ -162,27 +223,41 @@ def imagenet_competence(backbone, orig_fc, X, y, device, bs=128):
     return float(np.mean(aucs))
 
 
-def run_loo_once(freeze, pretrained, seed, tr_clean, te_clean, types, imnet, device, epochs, lr):
+def run_loo_once(freeze, pretrained, seed, tr_clean, te_clean, types, imnet, device, epochs, lr,
+                 backbone="resnet18"):
     """One full leave-one-corruption-out pass at a given seed. Returns folds + means."""
     torch.manual_seed(seed); np.random.seed(seed)
     rng = np.random.default_rng(seed)
     folds = {}
+    import time
     for held in types:
+        t_fold = time.perf_counter()
         train_types = [t for t in types if t != held]
         imgs, labs, ts = [], [], 0
+        src, names, buds = [], [], []
         for img in tr_clean:
-            imgs.append(img); labs.append(0)
             for t in train_types:
-                imgs.append(corrupt(img, t, float(rng.choice(BUDGETS)), rng, ts)); labs.append(1); ts += 1
-        model = Net(freeze, pretrained)
+                src.append(img); names.append(t); buds.append(float(rng.choice(BUDGETS)))
+        cor, ts = corrupt_many(src, names, buds, rng, ts)
+        k = 0
+        for img in tr_clean:            # same ordering as the serial version
+            imgs.append(img); labs.append(0)
+            for _ in train_types:
+                imgs.append(cor[k]); labs.append(1); k += 1
+        t_cor = time.perf_counter() - t_fold
+        model = Net(freeze, pretrained, backbone)
+        t0 = time.perf_counter()
         train(model, preprocess(imgs), np.array(labs), device, epochs, lr)
+        t_train = time.perf_counter() - t0
 
         te_imgs, te_lab = list(te_clean), [0] * len(te_clean)
         budget_idx = {b: [] for b in BUDGETS}
+        src, buds = [], []
         for b in BUDGETS:
             for img in te_clean:
-                budget_idx[b].append(len(te_imgs))
-                te_imgs.append(corrupt(img, held, b, rng, ts)); te_lab.append(1); ts += 1
+                budget_idx[b].append(len(te_imgs) + len(src)); src.append(img); buds.append(b)
+        cor, ts = corrupt_many(src, [held] * len(src), buds, rng, ts)
+        te_imgs += cor; te_lab += [1] * len(cor)
         s = score(model, preprocess(te_imgs), device)
         auroc = float(roc_auc_score(te_lab, s)) if len(set(te_lab)) > 1 else float("nan")
         rho = float(spearmanr(BUDGETS, [float(np.mean(s[budget_idx[b]])) for b in BUDGETS])[0])
@@ -191,6 +266,8 @@ def run_loo_once(freeze, pretrained, seed, tr_clean, te_clean, types, imnet, dev
             rec["imagenet_auc"] = imagenet_competence(
                 model.backbone, imnet["orig_fc"], imnet["X"], imnet["y"], device)
         folds[held] = rec
+        print(f"    fold {held:14s} auroc={auroc:.3f}  corrupt={t_cor:5.1f}s train={t_train:5.1f}s "
+              f"eval={time.perf_counter() - t0 - t_train:5.1f}s", flush=True)
     rs = [f["rho"] for f in folds.values() if f["rho"] == f["rho"]]
     au = [f["auroc"] for f in folds.values() if f["auroc"] == f["auroc"]]
     mimg = (float(np.mean([f["imagenet_auc"] for f in folds.values()]))
@@ -214,11 +291,14 @@ def main():
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--backbone", default="resnet18", choices=list(BACKBONES),
+                    help="torchvision ResNet depth (all IMAGENET1K_V1 weights)")
     ap.add_argument("--seeds", default="42,123,456", help="comma-separated training seeds")
     ap.add_argument("--imagenet-dir", default=None,
                     help="ImageNette val dir (root/<wnid>/*.JPEG); enables feature-drift measure")
     args = ap.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    torch.backends.cudnn.benchmark = True
     seeds = [int(s) for s in str(args.seeds).split(",")]
 
     clean = load_clean(args.data_root, args.n_train + args.n_test)
@@ -227,7 +307,7 @@ def main():
 
     imnet = None
     if args.imagenet_dir:
-        orig = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
+        orig = make_backbone(args.backbone)
         orig_fc = orig.fc.to(args.device).eval(); orig.fc = nn.Identity()
         im_imgs, im_y = load_imagenette(args.imagenet_dir)
         im_X = preprocess(im_imgs)
@@ -236,14 +316,16 @@ def main():
         print(f"ImageNet competence baseline (pretrained backbone): AUC={base:.3f} "
               f"over {len(im_y)} ImageNette imgs", flush=True)
 
-    results = {}
+    head_params = sum(p.numel() for p in Net(True, False, args.backbone).head.parameters())
+    print(f"backbone={args.backbone} head_params={head_params}", flush=True)
+    results = {"backbone": args.backbone, "head_params": head_params, "n_train": args.n_train}
     for treat in args.treatments:
         freeze, pretrained = TREATMENTS[treat]
         per_seed = []
         for sd in seeds:
             folds, mrho, mau, mimg = run_loo_once(
                 freeze, pretrained, sd, tr_clean, te_clean, args.types, imnet,
-                args.device, args.epochs, args.lr)
+                args.device, args.epochs, args.lr, args.backbone)
             per_seed.append({"seed": sd, "mean_rho": mrho, "mean_auroc": mau,
                              "mean_imagenet_auc": mimg, "per_fold": folds})
             print(f"[{treat} seed={sd}] rho={mrho:+.3f} auroc={mau:.3f}"
@@ -276,4 +358,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        if _POOL is not None:
+            _POOL.terminate()

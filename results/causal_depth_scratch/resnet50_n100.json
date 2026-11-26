@@ -1,0 +1,180 @@
+{
+  "backbone": "resnet50",
+  "head_params": 131201,
+  "n_train": 100,
+  "scratch": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "mean_rho": -0.024999999999999994,
+        "mean_auroc": 0.4818455555555556,
+        "mean_imagenet_auc": 0.5020943209876543,
+        "per_fold": {
+          "fingerprint": {
+            "rho": -0.8999999999999998,
+            "auroc": 0.46665999999999996,
+            "imagenet_auc": 0.5172666666666668
+          },
+          "glare": {
+            "rho": 0.9999999999999999,
+            "auroc": 0.57802,
+            "imagenet_auc": 0.49504000000000004
+          },
+          "rain": {
+            "rho": NaN,
+            "auroc": 0.5,
+            "imagenet_auc": 0.5307244444444444
+          },
+          "gaussian_noise": {
+            "rho": 0.9999999999999999,
+            "auroc": 0.68538,
+            "imagenet_auc": 0.4993333333333334
+          },
+          "jpeg": {
+            "rho": 0.19999999999999998,
+            "auroc": 0.49892,
+            "imagenet_auc": 0.50932
+          },
+          "motion_blur": {
+            "rho": -0.3,
+            "auroc": 0.5414399999999999,
+            "imagenet_auc": 0.4770844444444444
+          },
+          "defocus_blur": {
+            "rho": -0.6,
+            "auroc": 0.32671000000000006,
+            "imagenet_auc": 0.48980444444444443
+          },
+          "dust_camera": {
+            "rho": 0.0,
+            "auroc": 0.513,
+            "imagenet_auc": 0.5098044444444444
+          },
+          "low_light": {
+            "rho": -0.6,
+            "auroc": 0.22648000000000001,
+            "imagenet_auc": 0.49047111111111114
+          }
+        }
+      },
+      {
+        "seed": 123,
+        "mean_rho": 0.12222222222222223,
+        "mean_auroc": 0.535951111111111,
+        "mean_imagenet_auc": 0.5127802469135803,
+        "per_fold": {
+          "fingerprint": {
+            "rho": -0.19999999999999998,
+            "auroc": 0.48702,
+            "imagenet_auc": 0.52104
+          },
+          "glare": {
+            "rho": 0.6,
+            "auroc": 0.51162,
+            "imagenet_auc": 0.5207511111111112
+          },
+          "rain": {
+            "rho": 0.9999999999999999,
+            "auroc": 0.89007,
+            "imagenet_auc": 0.5346
+          },
+          "gaussian_noise": {
+            "rho": 0.8999999999999998,
+            "auroc": 0.5302600000000001,
+            "imagenet_auc": 0.5232488888888889
+          },
+          "jpeg": {
+            "rho": -0.6,
+            "auroc": 0.4958,
+            "imagenet_auc": 0.4880711111111111
+          },
+          "motion_blur": {
+            "rho": 0.0,
+            "auroc": 0.53462,
+            "imagenet_auc": 0.5143955555555555
+          },
+          "defocus_blur": {
+            "rho": -0.9999999999999999,
+            "auroc": 0.38364,
+            "imagenet_auc": 0.5104311111111112
+          },
+          "dust_camera": {
+            "rho": 0.3,
+            "auroc": 0.54926,
+            "imagenet_auc": 0.5000044444444445
+          },
+          "low_light": {
+            "rho": 0.09999999999999999,
+            "auroc": 0.44126999999999994,
+            "imagenet_auc": 0.50248
+          }
+        }
+      },
+      {
+        "seed": 456,
+        "mean_rho": 0.0011410474098362267,
+        "mean_auroc": 0.5229688888888888,
+        "mean_imagenet_auc": 0.5220530864197532,
+        "per_fold": {
+          "fingerprint": {
+            "rho": -0.7071067811865475,
+            "auroc": 0.49599,
+            "imagenet_auc": 0.5197466666666666
+          },
+          "glare": {
+            "rho": -0.7,
+            "auroc": 0.49791,
+            "imagenet_auc": 0.5529466666666667
+          },
+          "rain": {
+            "rho": 0.9999999999999999,
+            "auroc": 0.7231599999999999,
+            "imagenet_auc": 0.5184200000000001
+          },
+          "gaussian_noise": {
+            "rho": 0.7999999999999999,
+            "auroc": 0.51544,
+            "imagenet_auc": 0.5084133333333333
+          },
+          "jpeg": {
+            "rho": 0.49999999999999994,
+            "auroc": 0.50156,
+            "imagenet_auc": 0.5023733333333332
+          },
+          "motion_blur": {
+            "rho": 0.9999999999999999,
+            "auroc": 0.5825600000000001,
+            "imagenet_auc": 0.5013288888888889
+          },
+          "defocus_blur": {
+            "rho": -0.7826237921249264,
+            "auroc": 0.49698,
+            "imagenet_auc": 0.5411644444444444
+          },
+          "dust_camera": {
+            "rho": -0.09999999999999999,
+            "auroc": 0.5236000000000001,
+            "imagenet_auc": 0.5529333333333334
+          },
+          "low_light": {
+            "rho": -0.9999999999999999,
+            "auroc": 0.36951999999999996,
+            "imagenet_auc": 0.5011511111111111
+          }
+        }
+      }
+    ],
+    "auroc_mean": 0.5135885185185185,
+    "auroc_std": 0.0230629037880867,
+    "rho_mean": 0.03278775654401949,
+    "rho_std": 0.06413387731030584,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "imagenet_auc_mean": 0.5123092181069959,
+    "imagenet_auc_std": 0.008154936357645033
+  },
+  "imagenet_baseline_auc": 0.9992355555555557
+}

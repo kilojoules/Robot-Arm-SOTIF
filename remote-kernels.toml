@@ -1,0 +1,9 @@
+# remote-kernels config: RunPod GPU pods for the ResNet-depth corruption-transfer sweep.
+default-runtime = "runpod"
+notebook-dir = "remote-kernels"
+
+[runpod]
+gpu-type-ids = ["NVIDIA GeForce RTX 4090", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 3090"]
+cloud-type = "SECURE"
+container-disk-gb = 40
+cleanup = "terminate"
