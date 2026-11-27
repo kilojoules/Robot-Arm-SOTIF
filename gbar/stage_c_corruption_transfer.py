@@ -296,14 +296,27 @@ def main():
     ap.add_argument("--seeds", default="42,123,456", help="comma-separated training seeds")
     ap.add_argument("--imagenet-dir", default=None,
                     help="ImageNette val dir (root/<wnid>/*.JPEG); enables feature-drift measure")
+    ap.add_argument("--train-pool", type=int, default=0,
+                    help="if >0, draw the n_train images per seed from the first POOL STL-10 "
+                         "images (test set = the n_test images after the pool), so seed "
+                         "variance includes which images were seen; 0 = fixed first-n split")
     args = ap.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     torch.backends.cudnn.benchmark = True
     seeds = [int(s) for s in str(args.seeds).split(",")]
 
-    clean = load_clean(args.data_root, args.n_train + args.n_test)
-    tr_clean, te_clean = clean[:args.n_train], clean[args.n_train:args.n_train + args.n_test]
-    print(f"clean images: {len(tr_clean)} train / {len(te_clean)} test; seeds={seeds}", flush=True)
+    if args.train_pool > 0:
+        clean = load_clean(args.data_root, args.train_pool + args.n_test)
+        pool, te_clean = clean[:args.train_pool], clean[args.train_pool:]
+        tr_by_seed = {sd: [pool[i] for i in np.random.default_rng(sd).choice(
+            len(pool), args.n_train, replace=False)] for sd in seeds}
+        print(f"clean images: {args.n_train} train drawn per seed from pool of {len(pool)} / "
+              f"{len(te_clean)} test; seeds={seeds}", flush=True)
+    else:
+        clean = load_clean(args.data_root, args.n_train + args.n_test)
+        tr_clean, te_clean = clean[:args.n_train], clean[args.n_train:args.n_train + args.n_test]
+        tr_by_seed = {sd: tr_clean for sd in seeds}
+        print(f"clean images: {len(tr_clean)} train / {len(te_clean)} test; seeds={seeds}", flush=True)
 
     imnet = None
     if args.imagenet_dir:
@@ -318,13 +331,14 @@ def main():
 
     head_params = sum(p.numel() for p in Net(True, False, args.backbone).head.parameters())
     print(f"backbone={args.backbone} head_params={head_params}", flush=True)
-    results = {"backbone": args.backbone, "head_params": head_params, "n_train": args.n_train}
+    results = {"backbone": args.backbone, "head_params": head_params, "n_train": args.n_train,
+               "train_pool": args.train_pool}
     for treat in args.treatments:
         freeze, pretrained = TREATMENTS[treat]
         per_seed = []
         for sd in seeds:
             folds, mrho, mau, mimg = run_loo_once(
-                freeze, pretrained, sd, tr_clean, te_clean, args.types, imnet,
+                freeze, pretrained, sd, tr_by_seed[sd], te_clean, args.types, imnet,
                 args.device, args.epochs, args.lr, args.backbone)
             per_seed.append({"seed": sd, "mean_rho": mrho, "mean_auroc": mau,
                              "mean_imagenet_auc": mimg, "per_fold": folds})

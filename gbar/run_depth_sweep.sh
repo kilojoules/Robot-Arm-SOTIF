@@ -15,6 +15,7 @@ BACKBONES=${BACKBONES:-"resnet18 resnet34 resnet50 resnet101"}
 NS=${NS:-"30 100 300 1000"}
 TREATMENTS=${TREATMENTS:-"frozen finetune"}
 SEEDS=${SEEDS:-42,123,456}
+TRAIN_POOL=${TRAIN_POOL:-0}   # >0: resample the n training images per seed from this pool
 mkdir -p "$DATA" "$OUT"
 
 # ImageNette (feature-drift probe), same source as the ResNet-18 sweep.
@@ -29,7 +30,7 @@ for bb in $BACKBONES; do
     echo "=== $bb n=$n $(date -u +%FT%TZ) ==="
     python -u gbar/stage_c_corruption_transfer.py --out "$f" --backbone "$bb" \
       --n-train "$n" --n-test 100 --epochs 20 --seeds "$SEEDS" --device cuda \
-      --treatments $TREATMENTS --data-root "$DATA" \
+      --treatments $TREATMENTS --data-root "$DATA" --train-pool "$TRAIN_POOL" \
       --imagenet-dir "$DATA/imagenette2-160/val" 2>&1 | tee -a "$OUT/${bb}_n${n}.log"
   done
 done

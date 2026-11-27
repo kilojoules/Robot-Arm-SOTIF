@@ -74,6 +74,22 @@ Files to use:
                  results/causal_depth_scratch/ (scratch); run with
                  gbar/run_depth_sweep.sh (--backbone flag added to stage_c).
 
+  LOW-n EXTENSION (now folded into the two depth figures above, left of the
+  dashed vertical line): n = 2/5/10 training images, 5 seeds, images
+  resampled per seed from the first 1000 STL-10 images (TRAIN_POOL=1000
+  in run_depth_sweep.sh, --train-pool in stage_c). Pretraining carries the
+  monitor down to two images: held-out AUROC 0.64-0.69 at n=2 and 0.69-0.76
+  at n=5 for frozen and fine-tuned at every depth, scratch at chance
+  (0.45-0.47). Frozen and fine-tuned are indistinguishable for
+  ResNet-18/34 up to n=30 (fine-tuning pulls ahead only at n>=100); for
+  ResNet-50/101 fine-tuning is ahead by n=5. Fine-tuning does not collapse
+  at tiny n because 20 epochs over 18-90 samples is only ~20-60 gradient
+  steps, so the backbone barely moves (retained ImageNet AUC >= 0.98 at
+  n<=10 in the forgetting figure). Caveat for the frozen treatment at
+  n<=5: BatchNorm running stats still update, so retained ImageNet AUC for
+  frozen ResNet-101 dips to 0.94-0.97 there; it is >= 0.99 at n>=10.
+      Raw JSONs: results/causal_lown/
+
 What the new section must say clearly:
   - Same ResNet-18 and same 32,897-parameter head as in the abstract, same
     nine corruption families, same leave-one-corruption-out protocol, same
