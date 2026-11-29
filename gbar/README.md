@@ -1,4 +1,18 @@
-# Reproducible frozen-vs-fine-tuned-vs-scratch control (DTU GBar / LSF)
+# Analysis scripts
+
+**For the paper's tables and figures, see the top-level [README](../README.md).** The
+scripts behind them are `backbone_robot.py`, `fully_frozen_results.py`,
+`plot_backbone_robot_epochs_v3.py`, `flag_distance_to_training.py`,
+`plot_flag_operating_curves_v14.py`, `known_hazard_test.py`, `distance_k_sensitivity.py`,
+`review_followups.py` and `corruption_strength.py`.
+
+The rest of this file is the plan for an earlier version of the frozen, fine-tuned and
+from-scratch comparison (mid-2026): `stage_a_collect.py` and `stage_b_offline_loo.py`
+for robot images, and `stage_c_corruption_transfer.py` for natural images (STL-10),
+whose results are in `results/causal_proxy/`. The paper's comparison uses the robot
+images of the November 2026 rerun.
+
+## Earlier plan: frozen-vs-fine-tuned-vs-scratch control (DTU GBar / LSF)
 
 Goal: make the paper's central claim **causal** — show that *frozen ImageNet
 features* (not the ResNet architecture, not end-to-end training) drive the

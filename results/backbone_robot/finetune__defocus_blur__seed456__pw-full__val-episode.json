@@ -1,0 +1,2872 @@
+{
+ "treatment": "finetune",
+ "held_out": "defocus_blur",
+ "seed": 456,
+ "fold": "defocus_blur",
+ "pos_weight_mode": "full",
+ "val_mode": "val-episode",
+ "training": {
+  "pos_weight": 11.307692307692308,
+  "pos_weight_mode": "full",
+  "val_mode": "val-episode",
+  "pos_weight_full": 11.307692307692308,
+  "pos_weight_train_only": 11.8,
+  "n_train_frames": 3840,
+  "n_val_frames": 960,
+  "val_episode_numbers": null,
+  "val_failures": 9,
+  "backbone_lr": 0.0001,
+  "epochs": 50,
+  "best_epoch_paper_rule": 6,
+  "best_val_loss": 2.1130573669826846,
+  "final_train_loss": 7.802955280589903e-05,
+  "train_seconds": 184.21404314041138,
+  "device": "cuda",
+  "history": [
+   {
+    "epoch": 0,
+    "train_loss": 0.37544913320646933,
+    "val_loss": 2.524657546915114,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 1,
+    "train_loss": 0.15505692535080015,
+    "val_loss": 2.1453803685028108,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.0840191611307091,
+    "val_loss": 2.6894354435770462,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.08721798459882849,
+    "val_loss": 2.532291322387755,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.023870245549430062,
+    "val_loss": 2.2927739948407786,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.07877437191115556,
+    "val_loss": 2.2005991329749426,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.07605384680112669,
+    "val_loss": 2.1130573669826846,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.039620573637542594,
+    "val_loss": 3.1061207251021794,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.021274825456688025,
+    "val_loss": 3.81945976602777,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 9,
+    "train_loss": 0.07095345808626613,
+    "val_loss": 3.47024978287518,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 10,
+    "train_loss": 0.01709288742898328,
+    "val_loss": 4.074682335044296,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 11,
+    "train_loss": 0.0036373117139191892,
+    "val_loss": 4.7196079769147525,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 12,
+    "train_loss": 0.002039329907277458,
+    "val_loss": 5.25990677512162,
+    "lr": 0.0001
+   },
+   {
+    "epoch": 13,
+    "train_loss": 0.022711684332618158,
+    "val_loss": 2.955099102627719,
+    "lr": 5e-05
+   },
+   {
+    "epoch": 14,
+    "train_loss": 0.003739317714795713,
+    "val_loss": 3.920039982473827,
+    "lr": 5e-05
+   },
+   {
+    "epoch": 15,
+    "train_loss": 0.0027861911039053664,
+    "val_loss": 3.8921807592615854,
+    "lr": 5e-05
+   },
+   {
+    "epoch": 16,
+    "train_loss": 0.00150215424854044,
+    "val_loss": 3.8772518484620377,
+    "lr": 5e-05
+   },
+   {
+    "epoch": 17,
+    "train_loss": 0.0005273235041698854,
+    "val_loss": 4.041334055850166,
+    "lr": 5e-05
+   },
+   {
+    "epoch": 18,
+    "train_loss": 0.0005559639147899513,
+    "val_loss": 4.5065327383294065,
+    "lr": 5e-05
+   },
+   {
+    "epoch": 19,
+    "train_loss": 0.00028254831459832984,
+    "val_loss": 4.2988623013513765,
+    "lr": 2.5e-05
+   },
+   {
+    "epoch": 20,
+    "train_loss": 0.000375125097768129,
+    "val_loss": 4.509613126921158,
+    "lr": 2.5e-05
+   },
+   {
+    "epoch": 21,
+    "train_loss": 0.0011637697831479463,
+    "val_loss": 4.365422254725975,
+    "lr": 2.5e-05
+   },
+   {
+    "epoch": 22,
+    "train_loss": 0.001713590278801765,
+    "val_loss": 4.54153104534483,
+    "lr": 2.5e-05
+   },
+   {
+    "epoch": 23,
+    "train_loss": 0.000416835017118918,
+    "val_loss": 4.697998320417658,
+    "lr": 2.5e-05
+   },
+   {
+    "epoch": 24,
+    "train_loss": 0.00045348358675217546,
+    "val_loss": 4.511294259157816,
+    "lr": 2.5e-05
+   },
+   {
+    "epoch": 25,
+    "train_loss": 0.00015477103463960398,
+    "val_loss": 4.726352666953638,
+    "lr": 1.25e-05
+   },
+   {
+    "epoch": 26,
+    "train_loss": 0.00019860453801830621,
+    "val_loss": 4.605871923745008,
+    "lr": 1.25e-05
+   },
+   {
+    "epoch": 27,
+    "train_loss": 0.00014176442676188116,
+    "val_loss": 4.703492523471186,
+    "lr": 1.25e-05
+   },
+   {
+    "epoch": 28,
+    "train_loss": 0.00021669638439144971,
+    "val_loss": 4.605927872161029,
+    "lr": 1.25e-05
+   },
+   {
+    "epoch": 29,
+    "train_loss": 0.00012383703252017615,
+    "val_loss": 4.57356000985344,
+    "lr": 1.25e-05
+   },
+   {
+    "epoch": 30,
+    "train_loss": 0.0001203447125542804,
+    "val_loss": 4.554168721822907,
+    "lr": 1.25e-05
+   },
+   {
+    "epoch": 31,
+    "train_loss": 0.0001778527376932478,
+    "val_loss": 4.679112207029869,
+    "lr": 6.25e-06
+   },
+   {
+    "epoch": 32,
+    "train_loss": 0.00021988378954347355,
+    "val_loss": 4.940612522736561,
+    "lr": 6.25e-06
+   },
+   {
+    "epoch": 33,
+    "train_loss": 0.0003249627337188106,
+    "val_loss": 4.6544670382652535,
+    "lr": 6.25e-06
+   },
+   {
+    "epoch": 34,
+    "train_loss": 0.00013752907122276762,
+    "val_loss": 4.544039888421882,
+    "lr": 6.25e-06
+   },
+   {
+    "epoch": 35,
+    "train_loss": 0.00011625467680289602,
+    "val_loss": 4.962506094056365,
+    "lr": 6.25e-06
+   },
+   {
+    "epoch": 36,
+    "train_loss": 7.252161226295092e-05,
+    "val_loss": 4.884854101173672,
+    "lr": 6.25e-06
+   },
+   {
+    "epoch": 37,
+    "train_loss": 0.00014653041704756713,
+    "val_loss": 4.9103158551322394,
+    "lr": 3.125e-06
+   },
+   {
+    "epoch": 38,
+    "train_loss": 9.211354063154431e-05,
+    "val_loss": 4.848638992997924,
+    "lr": 3.125e-06
+   },
+   {
+    "epoch": 39,
+    "train_loss": 0.00011397877634162038,
+    "val_loss": 4.770789351847482,
+    "lr": 3.125e-06
+   },
+   {
+    "epoch": 40,
+    "train_loss": 0.00019864318953750627,
+    "val_loss": 4.820628440823801,
+    "lr": 3.125e-06
+   },
+   {
+    "epoch": 41,
+    "train_loss": 8.212361268202054e-05,
+    "val_loss": 4.950278321342133,
+    "lr": 3.125e-06
+   },
+   {
+    "epoch": 42,
+    "train_loss": 0.0003901133389841031,
+    "val_loss": 4.953956829202169,
+    "lr": 3.125e-06
+   },
+   {
+    "epoch": 43,
+    "train_loss": 7.59908050341096e-05,
+    "val_loss": 4.765093346403061,
+    "lr": 1.5625e-06
+   },
+   {
+    "epoch": 44,
+    "train_loss": 6.740777778825683e-05,
+    "val_loss": 4.70912559298437,
+    "lr": 1.5625e-06
+   },
+   {
+    "epoch": 45,
+    "train_loss": 5.2829452165781277e-05,
+    "val_loss": 4.907582905285593,
+    "lr": 1.5625e-06
+   },
+   {
+    "epoch": 46,
+    "train_loss": 5.7014905402752446e-05,
+    "val_loss": 4.7801762726825165,
+    "lr": 1.5625e-06
+   },
+   {
+    "epoch": 47,
+    "train_loss": 0.0003249435945816022,
+    "val_loss": 4.5886075466393175,
+    "lr": 1.5625e-06
+   },
+   {
+    "epoch": 48,
+    "train_loss": 0.00013913398773534406,
+    "val_loss": 4.97670006722216,
+    "lr": 1.5625e-06
+   },
+   {
+    "epoch": 49,
+    "train_loss": 7.802955280589903e-05,
+    "val_loss": 5.0389137956095285,
+    "lr": 7.8125e-07
+   }
+  ]
+ },
+ "checkpoints": {
+  "untrained": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.8755555555555556,
+    "auroc_first_frame": 0.9466666666666667,
+    "auroc_within_budget": 0.7567567567567568,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.4217287003993988,
+     "first_frame": 0.42651352286338806
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.4260432720184326,
+     "first_frame": 0.424927294254303
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.44509178400039673,
+     "first_frame": 0.41978755593299866
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.43158215284347534,
+     "first_frame": 0.4536188244819641
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.476030170917511,
+     "first_frame": 0.4270547032356262
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.446829617023468,
+     "first_frame": 0.4324152171611786
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.4621708393096924,
+     "first_frame": 0.4395174980163574
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.45574888586997986,
+     "first_frame": 0.42471572756767273
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.46170592308044434,
+     "first_frame": 0.4417017996311188
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.4765991270542145,
+     "first_frame": 0.461551696062088
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.47016844153404236,
+     "first_frame": 0.4537802040576935
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.43122434616088867,
+     "first_frame": 0.424927294254303
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.44313162565231323,
+     "first_frame": 0.4251856207847595
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.4377092719078064,
+     "first_frame": 0.4478985667228699
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.4488765597343445,
+     "first_frame": 0.42607080936431885
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.4729576110839844,
+     "first_frame": 0.4464583098888397
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.4888126254081726,
+     "first_frame": 0.4533933699131012
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.4571402668952942,
+     "first_frame": 0.43245643377304077
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.4669903814792633,
+     "first_frame": 0.4649203419685364
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.45733824372291565,
+     "first_frame": 0.4702724516391754
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.46163302659988403,
+     "first_frame": 0.4562520384788513
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.43059825897216797,
+     "first_frame": 0.424927294254303
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.46202126145362854,
+     "first_frame": 0.44471362233161926
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.4407939314842224,
+     "first_frame": 0.453255832195282
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.4651713967323303,
+     "first_frame": 0.42616474628448486
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.44781264662742615,
+     "first_frame": 0.4527311325073242
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.4819630980491638,
+     "first_frame": 0.454635351896286
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.4577820301055908,
+     "first_frame": 0.44547775387763977
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.4447042942047119,
+     "first_frame": 0.4714244604110718
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.4579679071903229,
+     "first_frame": 0.465339332818985
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.46823495626449585,
+     "first_frame": 0.4547275900840759
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.4367959499359131,
+     "first_frame": 0.424927294254303
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.48073068261146545,
+     "first_frame": 0.4592075049877167
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.45362406969070435,
+     "first_frame": 0.4580017924308777
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.44398564100265503,
+     "first_frame": 0.43042951822280884
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.4805862009525299,
+     "first_frame": 0.4658720791339874
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.48434916138648987,
+     "first_frame": 0.4636532664299011
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.459250271320343,
+     "first_frame": 0.45889800786972046
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.4632321894168854,
+     "first_frame": 0.48075568675994873
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.4892033636569977,
+     "first_frame": 0.4852187931537628
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.488114595413208,
+     "first_frame": 0.4708574414253235
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.43510547280311584,
+     "first_frame": 0.43032917380332947
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.47351574897766113,
+     "first_frame": 0.4613446593284607
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.4607466757297516,
+     "first_frame": 0.45842495560646057
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.4491417407989502,
+     "first_frame": 0.4368335008621216
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.4933187961578369,
+     "first_frame": 0.4844394624233246
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.4857039451599121,
+     "first_frame": 0.48113134503364563
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.4531601071357727,
+     "first_frame": 0.45732370018959045
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.4814729690551758,
+     "first_frame": 0.49566754698753357
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.49872541427612305,
+     "first_frame": 0.4979345500469208
+    }
+   ]
+  },
+  "epoch1": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.9866666666666666,
+    "auroc_first_frame": 0.9733333333333333,
+    "auroc_within_budget": 0.972972972972973,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.00023158297699410468,
+     "first_frame": 0.0010210905456915498
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.000775605789385736,
+     "first_frame": 0.0013859390746802092
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0013998427893966436,
+     "first_frame": 0.0007541619706898928
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.00038402655627578497,
+     "first_frame": 0.0017578329425305128
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.0003179932537022978,
+     "first_frame": 0.0009415914537385106
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.00014614276005886495,
+     "first_frame": 0.0004280941793695092
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.0006917809369042516,
+     "first_frame": 0.00045761180808767676
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00014539601397700608,
+     "first_frame": 0.00036960054421797395
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.00025657512014731765,
+     "first_frame": 0.0004639759426936507
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.00027411626069806516,
+     "first_frame": 0.000492260733153671
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.0011043432168662548,
+     "first_frame": 0.00226640235632658
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0020177881233394146,
+     "first_frame": 0.0013859390746802092
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0006005318136885762,
+     "first_frame": 0.0007097386987879872
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.0004813045379705727,
+     "first_frame": 0.0018341218819841743
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.0002718465693760663,
+     "first_frame": 0.0008569435449317098
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.0016079762717708945,
+     "first_frame": 0.0017928930465131998
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.034094154834747314,
+     "first_frame": 0.00434664124622941
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00017002352979034185,
+     "first_frame": 0.000341749720973894
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.0012754572089761496,
+     "first_frame": 0.001416930928826332
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.00025601894594728947,
+     "first_frame": 0.0016170232556760311
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.01939225010573864,
+     "first_frame": 0.011935574002563953
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0004289687203709036,
+     "first_frame": 0.0013859390746802092
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0007197970990091562,
+     "first_frame": 0.0007705578464083374
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.00048734486335888505,
+     "first_frame": 0.001712689409032464
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.0003125564835499972,
+     "first_frame": 0.0008867004071362317
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.01974509470164776,
+     "first_frame": 0.02013436146080494
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.3745855689048767,
+     "first_frame": 0.06766635179519653
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 6.858013512101024e-05,
+     "first_frame": 0.00038955206400714815
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.015104129910469055,
+     "first_frame": 0.01455423142760992
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.007171698845922947,
+     "first_frame": 0.025715624913573265
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.07805244624614716,
+     "first_frame": 0.08826155960559845
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00035824012593366206,
+     "first_frame": 0.0013859390746802092
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.00034346021129749715,
+     "first_frame": 0.0013601324753835797
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.000557664199732244,
+     "first_frame": 0.0016613970510661602
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.00019980738579761237,
+     "first_frame": 0.0009786880109459162
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.33612900972366333,
+     "first_frame": 0.36644434928894043
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.7259609699249268,
+     "first_frame": 0.5903298854827881
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00010789067891892046,
+     "first_frame": 0.000629554211627692
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.4637258052825928,
+     "first_frame": 0.22546951472759247
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.43792763352394104,
+     "first_frame": 0.42249298095703125
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.409047931432724,
+     "first_frame": 0.5382602214813232
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00028922248748131096,
+     "first_frame": 0.0012307345168665051
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0009790908079594374,
+     "first_frame": 0.0020168647170066833
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.0006901986198499799,
+     "first_frame": 0.002042172010987997
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.00030228932155296206,
+     "first_frame": 0.001320704584941268
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.8089026212692261,
+     "first_frame": 0.7896983027458191
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.8649023175239563,
+     "first_frame": 0.8588603138923645
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00022679338871967047,
+     "first_frame": 0.0011902881087735295
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.7863035202026367,
+     "first_frame": 0.7577731013298035
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.8335196375846863,
+     "first_frame": 0.829504668712616
+    }
+   ]
+  },
+  "epoch5": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.991111111111111,
+    "auroc_first_frame": 0.96,
+    "auroc_within_budget": 0.9459459459459459,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.00036443694261834025,
+     "first_frame": 0.0013356285635381937
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00014508260937873274,
+     "first_frame": 0.000554979604203254
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.00022725944290868938,
+     "first_frame": 2.5157576601486653e-05
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 6.503764598164707e-05,
+     "first_frame": 0.00011807931878138334
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.00020051197498105466,
+     "first_frame": 5.11815915160696e-06
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 2.0869241780019365e-05,
+     "first_frame": 1.2607741155079566e-05
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 4.412884300108999e-05,
+     "first_frame": 1.0459564691700507e-05
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00014023904805071652,
+     "first_frame": 0.0002425274724373594
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 8.527646059519611e-06,
+     "first_frame": 6.441813638957683e-06
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.0002032502379734069,
+     "first_frame": 0.00022629126033280045
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.0022712599020451307,
+     "first_frame": 0.01082946639508009
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00038115744246169925,
+     "first_frame": 0.000554979604203254
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 7.649400504305959e-05,
+     "first_frame": 3.8291283999569714e-05
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 5.403489922173321e-05,
+     "first_frame": 0.00018961993919219822
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 4.5158816647017375e-05,
+     "first_frame": 5.3817161642655265e-06
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.0002126585168298334,
+     "first_frame": 0.00014038878725841641
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.00036251451820135117,
+     "first_frame": 0.00013904945808462799
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00034369665081612766,
+     "first_frame": 0.00036054570227861404
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.0001599205716047436,
+     "first_frame": 5.9069585404358804e-05
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.0003691256861202419,
+     "first_frame": 0.0030585420317947865
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.027321362867951393,
+     "first_frame": 0.12433594465255737
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00022216097568161786,
+     "first_frame": 0.000554979604203254
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 3.8887075788807124e-05,
+     "first_frame": 6.523674528580159e-05
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 8.154910756275058e-05,
+     "first_frame": 0.0002868535229936242
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 9.271339513361454e-05,
+     "first_frame": 6.8865142566210125e-06
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.0008779304916970432,
+     "first_frame": 0.0031659805681556463
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.03623196482658386,
+     "first_frame": 0.0033711192663758993
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00014323796494863927,
+     "first_frame": 0.0009360263939015567
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.014286518096923828,
+     "first_frame": 0.0031577611807733774
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.015154337510466576,
+     "first_frame": 0.12096074223518372
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.21276339888572693,
+     "first_frame": 0.8044987916946411
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.000118802665383555,
+     "first_frame": 0.000554979604203254
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 2.0202282030368224e-05,
+     "first_frame": 0.00015695361071266234
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 8.645097841508687e-05,
+     "first_frame": 0.00040862179594114423
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 4.4589854951482266e-05,
+     "first_frame": 1.0347650459152646e-05
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.0876760259270668,
+     "first_frame": 0.2195056974887848
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.5635649561882019,
+     "first_frame": 0.3269680142402649
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.0005831121234223247,
+     "first_frame": 0.0019929867703467607
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.5992873907089233,
+     "first_frame": 0.22718703746795654
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.7472811937332153,
+     "first_frame": 0.8528534173965454
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.30410945415496826,
+     "first_frame": 0.9731588363647461
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 9.793641220312566e-05,
+     "first_frame": 0.0006327668088488281
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 4.379270103527233e-05,
+     "first_frame": 0.00028575948090292513
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.0001194639116874896,
+     "first_frame": 0.0005990772042423487
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 2.9976703444845043e-05,
+     "first_frame": 1.4329574696603231e-05
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.3083733916282654,
+     "first_frame": 0.9345055818557739
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.9781563878059387,
+     "first_frame": 0.9791885018348694
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.0012992031406611204,
+     "first_frame": 0.006936253048479557
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9671202898025513,
+     "first_frame": 0.9571850299835205
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.9895941615104675,
+     "first_frame": 0.9847211241722107
+    }
+   ]
+  },
+  "epoch10": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.9555555555555555,
+    "auroc_first_frame": 0.9288888888888889,
+    "auroc_within_budget": 0.8648648648648649,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.0001627843885216862,
+     "first_frame": 8.656037971377373e-05
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0018968060612678528,
+     "first_frame": 0.007303282618522644
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.00026659140712581575,
+     "first_frame": 1.7924448911799118e-05
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 4.3236756027908996e-05,
+     "first_frame": 1.3040987141721416e-05
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.000159164221258834,
+     "first_frame": 3.377482471478288e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 2.0234869225532748e-05,
+     "first_frame": 1.1135357880220909e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 3.899823786923662e-05,
+     "first_frame": 3.145773916912731e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 3.220395228709094e-05,
+     "first_frame": 1.81530612763936e-08
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.0002528595505282283,
+     "first_frame": 0.00012375916412565857
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 8.257014997070655e-05,
+     "first_frame": 2.125072933267802e-05
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.0016973905730992556,
+     "first_frame": 0.005438400432467461
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.005411611404269934,
+     "first_frame": 0.007303282618522644
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 6.1031849327264354e-05,
+     "first_frame": 6.6429388425603975e-06
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 2.0151332137174904e-05,
+     "first_frame": 6.376153123710537e-06
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 6.653793388977647e-05,
+     "first_frame": 2.2423547818561929e-07
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.0035593672655522823,
+     "first_frame": 6.829457561252639e-06
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.00909338053315878,
+     "first_frame": 1.860088923422154e-05
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 3.500642196740955e-05,
+     "first_frame": 4.806507192256504e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.004876156337559223,
+     "first_frame": 0.0005558347911573946
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.00023526760924141854,
+     "first_frame": 0.00043975005974061787
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.1771414577960968,
+     "first_frame": 0.4087304174900055
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.003509878646582365,
+     "first_frame": 0.007303282618522644
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 3.645722972578369e-05,
+     "first_frame": 6.767010745534208e-06
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.6957779735093936e-05,
+     "first_frame": 5.471530130307656e-06
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 3.7233032344374806e-05,
+     "first_frame": 2.460221537603502e-07
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.030463341623544693,
+     "first_frame": 0.0024275765754282475
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.3831658661365509,
+     "first_frame": 0.008810807950794697
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 5.728998985432554e-06,
+     "first_frame": 1.6123853185945336e-07
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.13731637597084045,
+     "first_frame": 0.09916704148054123
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.1773664653301239,
+     "first_frame": 0.31842368841171265
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.5192654728889465,
+     "first_frame": 0.9796675443649292
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0018514456460252404,
+     "first_frame": 0.007303282618522644
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 3.7271988730935846e-06,
+     "first_frame": 1.5860447092563845e-05
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.4633507817052305e-05,
+     "first_frame": 6.737730927852681e-06
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 3.51527523889672e-05,
+     "first_frame": 3.86365570648195e-07
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.7956938147544861,
+     "first_frame": 0.5749052166938782
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.786310613155365,
+     "first_frame": 0.4598938226699829
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 2.174551264033653e-05,
+     "first_frame": 8.195659688681189e-07
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9203937649726868,
+     "first_frame": 0.8467674255371094
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.9531378746032715,
+     "first_frame": 0.936235785484314
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.9336415529251099,
+     "first_frame": 0.993081271648407
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0019068153342232108,
+     "first_frame": 0.009228293783962727
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 3.946411743527278e-05,
+     "first_frame": 4.0824987081578e-05
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 9.696856068330817e-06,
+     "first_frame": 1.4383655980054755e-05
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.00014776941679883748,
+     "first_frame": 8.461302627438272e-07
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.9513601064682007,
+     "first_frame": 0.9731941819190979
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.9322463274002075,
+     "first_frame": 0.9482186436653137
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 5.710544064640999e-05,
+     "first_frame": 1.2798979696526658e-05
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9714048504829407,
+     "first_frame": 0.9707140326499939
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.9851939082145691,
+     "first_frame": 0.983555018901825
+    }
+   ]
+  },
+  "epoch25": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.9555555555555555,
+    "auroc_first_frame": 0.9155555555555556,
+    "auroc_within_budget": 0.8648648648648649,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 6.369792231453175e-07,
+     "first_frame": 8.835468747747655e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 1.618716112261609e-07,
+     "first_frame": 3.295730266472674e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 2.0369797937291878e-07,
+     "first_frame": 1.576875741093886e-09
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 2.756747718990482e-08,
+     "first_frame": 2.3032673368561518e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 8.238940552018903e-08,
+     "first_frame": 4.648763596293293e-09
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 5.95369620270958e-09,
+     "first_frame": 6.738410940343442e-10
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 8.78695249895145e-09,
+     "first_frame": 4.71797600987145e-12
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 6.323269907682061e-09,
+     "first_frame": 1.2398658766343829e-09
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 2.1466146193915847e-08,
+     "first_frame": 2.5271285508665642e-08
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 1.3480470784088538e-07,
+     "first_frame": 8.699096554209973e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 1.4030258626007708e-06,
+     "first_frame": 8.957147656474262e-06
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 2.0928609956172295e-07,
+     "first_frame": 3.295730266472674e-07
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 1.0711168130228543e-07,
+     "first_frame": 3.9183248312646413e-10
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.5048719603782956e-08,
+     "first_frame": 1.1038778779948188e-07
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 6.49316831413671e-08,
+     "first_frame": 1.7085349801604366e-09
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 1.5134506838876405e-06,
+     "first_frame": 1.9011004326330294e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.0005157001432962716,
+     "first_frame": 9.409145684813325e-11
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 1.5977551726109596e-08,
+     "first_frame": 2.623474770757639e-09
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 1.5562387716272497e-06,
+     "first_frame": 1.868252397230208e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 4.196319025595585e-08,
+     "first_frame": 3.7803431496286066e-07
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.00020682202011812478,
+     "first_frame": 0.001479265745729208
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 2.149645013105328e-07,
+     "first_frame": 3.295730266472674e-07
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 2.3111656588525875e-08,
+     "first_frame": 2.88441187601407e-10
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.1668055854840986e-08,
+     "first_frame": 6.85506265085678e-08
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 2.831010270654133e-08,
+     "first_frame": 1.2600973597898246e-09
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 1.4717936210217886e-05,
+     "first_frame": 1.395119215885643e-05
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.06073126941919327,
+     "first_frame": 2.7394577273298637e-07
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 1.0391970617362745e-09,
+     "first_frame": 4.13622602835062e-09
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.0027498649433255196,
+     "first_frame": 1.955650259333197e-05
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.0005640186136588454,
+     "first_frame": 0.0035303295589983463
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.23641827702522278,
+     "first_frame": 0.9794529676437378
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 5.350292298089698e-08,
+     "first_frame": 3.295730266472674e-07
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 7.659591017006306e-11,
+     "first_frame": 3.0589134003555785e-10
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.9821953856080654e-08,
+     "first_frame": 5.3952554424085974e-08
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 1.0503822700513865e-08,
+     "first_frame": 1.1764028640115498e-09
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.765032947063446,
+     "first_frame": 0.5882071256637573
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.737585723400116,
+     "first_frame": 0.0008765670354478061
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 7.318473826956051e-09,
+     "first_frame": 9.51908774027288e-09
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9415658712387085,
+     "first_frame": 0.5096786022186279
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.9924843907356262,
+     "first_frame": 0.9978844523429871
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.9304060935974121,
+     "first_frame": 0.9999408721923828
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 2.560782945693063e-07,
+     "first_frame": 4.798278041562298e-07
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 1.7423126275062373e-09,
+     "first_frame": 6.630754278980078e-10
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.8961799241878907e-08,
+     "first_frame": 6.24741858246125e-08
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 3.158744732445484e-08,
+     "first_frame": 1.9068810974687267e-09
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.9965982437133789,
+     "first_frame": 0.9994930028915405
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.6817666888237,
+     "first_frame": 0.7597644329071045
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 3.8661653434246546e-08,
+     "first_frame": 8.77085355455165e-08
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9992672204971313,
+     "first_frame": 0.998627781867981
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.9999311566352844,
+     "first_frame": 0.9999135732650757
+    }
+   ]
+  },
+  "epoch50": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.9555555555555555,
+    "auroc_first_frame": 0.9155555555555555,
+    "auroc_within_budget": 0.8918918918918919,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 1.7119845097113284e-07,
+     "first_frame": 2.2420104528464435e-07
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 3.83465348363643e-08,
+     "first_frame": 2.674204324648599e-08
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 7.709435578817647e-08,
+     "first_frame": 3.316747987369695e-10
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 4.415377397037901e-09,
+     "first_frame": 2.942735832789367e-08
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 2.1885902867779805e-08,
+     "first_frame": 1.106332581102265e-09
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 1.6713489481290367e-09,
+     "first_frame": 1.3230280759835011e-10
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 3.293740391541178e-09,
+     "first_frame": 9.024771490014072e-13
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 2.3067265875198473e-09,
+     "first_frame": 3.988031016533e-10
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 5.520387258428627e-09,
+     "first_frame": 6.273433772463477e-09
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 3.7650185191751007e-08,
+     "first_frame": 2.3520589920167367e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 4.014681564967759e-07,
+     "first_frame": 2.7315168154018465e-06
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 5.8629872512483416e-08,
+     "first_frame": 2.674204324648599e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 3.9071775148613597e-08,
+     "first_frame": 6.818032943778363e-11
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 2.215709837827262e-09,
+     "first_frame": 1.2137650884369577e-08
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 1.8104177712530145e-08,
+     "first_frame": 3.648777946452242e-10
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 3.5275192544759193e-07,
+     "first_frame": 3.3967513246579983e-09
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.0001353399275103584,
+     "first_frame": 1.6164961730291694e-11
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 5.017750659419562e-09,
+     "first_frame": 7.872173468648214e-10
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 3.675209256925882e-07,
+     "first_frame": 3.4856502129088085e-09
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 9.922167976128549e-09,
+     "first_frame": 8.969263376457093e-08
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 6.23664673184976e-05,
+     "first_frame": 0.0004633926728274673
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 5.3581167946958885e-08,
+     "first_frame": 2.674204324648599e-08
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 8.734358125650488e-09,
+     "first_frame": 4.34197157395122e-11
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 1.965752893795525e-09,
+     "first_frame": 6.823895226659715e-09
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 7.382163325075908e-09,
+     "first_frame": 2.5485696886207165e-10
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 3.5272219065518584e-06,
+     "first_frame": 2.7692765343090286e-06
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.019422749057412148,
+     "first_frame": 4.969754030526019e-08
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 2.86605600363643e-10,
+     "first_frame": 1.156023721193833e-09
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.0005791247822344303,
+     "first_frame": 4.132560206926428e-06
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.00015036096738185734,
+     "first_frame": 0.0009381169220432639
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.1956496685743332,
+     "first_frame": 0.9585965275764465
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 1.0190055022007982e-08,
+     "first_frame": 2.674204324648599e-08
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 1.3236091042645448e-11,
+     "first_frame": 4.35765278028466e-11
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 3.9943772733863625e-09,
+     "first_frame": 5.2617239454377795e-09
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 3.1268658773342395e-09,
+     "first_frame": 2.2874792338090089e-10
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.6873496770858765,
+     "first_frame": 0.2721558213233948
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.7117210030555725,
+     "first_frame": 0.00025250864564441144
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 2.0840382752851383e-09,
+     "first_frame": 2.5183699570163753e-09
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9016076326370239,
+     "first_frame": 0.2428157478570938
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.9891048669815063,
+     "first_frame": 0.9980034232139587
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.9130590558052063,
+     "first_frame": 0.9999674558639526
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 9.562140945718056e-08,
+     "first_frame": 3.3539407695570844e-08
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 4.3550402173409e-10,
+     "first_frame": 8.9111704126843e-11
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 3.6308218653857693e-09,
+     "first_frame": 6.289752274568627e-09
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 7.011203173590275e-09,
+     "first_frame": 3.6991049112700125e-10
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.9962175488471985,
+     "first_frame": 0.9996778964996338
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.4526042938232422,
+     "first_frame": 0.536765992641449
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 1.0322414034646954e-08,
+     "first_frame": 2.3776880908599196e-08
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9994795918464661,
+     "first_frame": 0.998940646648407
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.9999676942825317,
+     "first_frame": 0.9999587535858154
+    }
+   ]
+  },
+  "paper_rule_best_val": {
+   "metrics": {
+    "n_episodes": 50,
+    "failures": 5,
+    "auroc_episode": 0.9822222222222222,
+    "auroc_first_frame": 0.9644444444444444,
+    "auroc_within_budget": 0.9459459459459459,
+    "auroc_budget_only": 0.8555555555555555
+   },
+   "episodes": [
+    {
+     "budget": 0.1,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.000235291852732189,
+     "first_frame": 0.0019875038415193558
+    },
+    {
+     "budget": 0.1,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0003953577543143183,
+     "first_frame": 0.003661161055788398
+    },
+    {
+     "budget": 0.1,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0015191122656688094,
+     "first_frame": 0.0036026702728122473
+    },
+    {
+     "budget": 0.1,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.00011049721797462553,
+     "first_frame": 0.0010167475556954741
+    },
+    {
+     "budget": 0.1,
+     "episode": 4,
+     "failed": 0,
+     "score": 4.7764140617800876e-05,
+     "first_frame": 0.0003806240565609187
+    },
+    {
+     "budget": 0.1,
+     "episode": 5,
+     "failed": 0,
+     "score": 6.645385292358696e-05,
+     "first_frame": 0.00033452088246122
+    },
+    {
+     "budget": 0.1,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.00010978429054375738,
+     "first_frame": 0.0005943459109403193
+    },
+    {
+     "budget": 0.1,
+     "episode": 7,
+     "failed": 0,
+     "score": 3.049611950700637e-05,
+     "first_frame": 0.0002187211939599365
+    },
+    {
+     "budget": 0.1,
+     "episode": 8,
+     "failed": 0,
+     "score": 1.4878055480949115e-06,
+     "first_frame": 9.978696652979124e-06
+    },
+    {
+     "budget": 0.1,
+     "episode": 9,
+     "failed": 0,
+     "score": 8.053621422732249e-05,
+     "first_frame": 0.00045596438576467335
+    },
+    {
+     "budget": 0.3,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.0012892034137621522,
+     "first_frame": 0.004564919508993626
+    },
+    {
+     "budget": 0.3,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0005422785179689527,
+     "first_frame": 0.003661161055788398
+    },
+    {
+     "budget": 0.3,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.000420901837060228,
+     "first_frame": 0.0035023982636630535
+    },
+    {
+     "budget": 0.3,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.00011685395293170586,
+     "first_frame": 0.0010528081329539418
+    },
+    {
+     "budget": 0.3,
+     "episode": 4,
+     "failed": 0,
+     "score": 4.634444849216379e-05,
+     "first_frame": 0.0003512503462843597
+    },
+    {
+     "budget": 0.3,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.0003190280112903565,
+     "first_frame": 0.002028851304203272
+    },
+    {
+     "budget": 0.3,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.000785122043453157,
+     "first_frame": 0.0061420113779604435
+    },
+    {
+     "budget": 0.3,
+     "episode": 7,
+     "failed": 0,
+     "score": 7.949965220177546e-05,
+     "first_frame": 0.0003890124789904803
+    },
+    {
+     "budget": 0.3,
+     "episode": 8,
+     "failed": 0,
+     "score": 5.440916356747039e-05,
+     "first_frame": 9.626301471143961e-05
+    },
+    {
+     "budget": 0.3,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.000330733455484733,
+     "first_frame": 0.002899641403928399
+    },
+    {
+     "budget": 0.5,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.008752845227718353,
+     "first_frame": 0.038953233510255814
+    },
+    {
+     "budget": 0.5,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.0006837478722445667,
+     "first_frame": 0.003661161055788398
+    },
+    {
+     "budget": 0.5,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.00035207957262173295,
+     "first_frame": 0.0031768353655934334
+    },
+    {
+     "budget": 0.5,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.00012374878861010075,
+     "first_frame": 0.0010610183235257864
+    },
+    {
+     "budget": 0.5,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.00010678057151380926,
+     "first_frame": 0.00037378366687335074
+    },
+    {
+     "budget": 0.5,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.009354356676340103,
+     "first_frame": 0.0421944260597229
+    },
+    {
+     "budget": 0.5,
+     "episode": 6,
+     "failed": 0,
+     "score": 0.04740407317876816,
+     "first_frame": 0.1463807076215744
+    },
+    {
+     "budget": 0.5,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00010045376984635368,
+     "first_frame": 0.0007537897909060121
+    },
+    {
+     "budget": 0.5,
+     "episode": 8,
+     "failed": 0,
+     "score": 0.006280502770096064,
+     "first_frame": 0.006166510749608278
+    },
+    {
+     "budget": 0.5,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.01455331314355135,
+     "first_frame": 0.11402188241481781
+    },
+    {
+     "budget": 0.7,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.1502762734889984,
+     "first_frame": 0.47785794734954834
+    },
+    {
+     "budget": 0.7,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00038157671224325895,
+     "first_frame": 0.003661161055788398
+    },
+    {
+     "budget": 0.7,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0003780534607358277,
+     "first_frame": 0.0036585512571036816
+    },
+    {
+     "budget": 0.7,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.0001286445331061259,
+     "first_frame": 0.0011405389523133636
+    },
+    {
+     "budget": 0.7,
+     "episode": 4,
+     "failed": 0,
+     "score": 9.42986662266776e-05,
+     "first_frame": 0.0004285212198738009
+    },
+    {
+     "budget": 0.7,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.4852454662322998,
+     "first_frame": 0.8094045519828796
+    },
+    {
+     "budget": 0.7,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.739933431148529,
+     "first_frame": 0.8980064988136292
+    },
+    {
+     "budget": 0.7,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.0002413673500996083,
+     "first_frame": 0.0011886581778526306
+    },
+    {
+     "budget": 0.7,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.6629655957221985,
+     "first_frame": 0.6260483264923096
+    },
+    {
+     "budget": 0.7,
+     "episode": 9,
+     "failed": 0,
+     "score": 0.795183539390564,
+     "first_frame": 0.902662992477417
+    },
+    {
+     "budget": 0.9,
+     "episode": 0,
+     "failed": 0,
+     "score": 0.4788203835487366,
+     "first_frame": 0.9398335218429565
+    },
+    {
+     "budget": 0.9,
+     "episode": 1,
+     "failed": 0,
+     "score": 0.00042788730934262276,
+     "first_frame": 0.003823706181719899
+    },
+    {
+     "budget": 0.9,
+     "episode": 2,
+     "failed": 0,
+     "score": 0.0006488945218734443,
+     "first_frame": 0.005293599795550108
+    },
+    {
+     "budget": 0.9,
+     "episode": 3,
+     "failed": 0,
+     "score": 0.00016884159413166344,
+     "first_frame": 0.00143725227098912
+    },
+    {
+     "budget": 0.9,
+     "episode": 4,
+     "failed": 0,
+     "score": 0.00010458754695719108,
+     "first_frame": 0.0006119934841990471
+    },
+    {
+     "budget": 0.9,
+     "episode": 5,
+     "failed": 0,
+     "score": 0.782742977142334,
+     "first_frame": 0.9652979373931885
+    },
+    {
+     "budget": 0.9,
+     "episode": 6,
+     "failed": 1,
+     "score": 0.9620363116264343,
+     "first_frame": 0.9686006903648376
+    },
+    {
+     "budget": 0.9,
+     "episode": 7,
+     "failed": 0,
+     "score": 0.00044818915193900466,
+     "first_frame": 0.002278367755934596
+    },
+    {
+     "budget": 0.9,
+     "episode": 8,
+     "failed": 1,
+     "score": 0.9306642413139343,
+     "first_frame": 0.9570212364196777
+    },
+    {
+     "budget": 0.9,
+     "episode": 9,
+     "failed": 1,
+     "score": 0.9781410098075867,
+     "first_frame": 0.9701990485191345
+    }
+   ]
+  }
+ },
+ "known_limits": [
+  "Ten starting scenes only. The 27 Nov collection runs reset the simulator to the same ten initial states, one per episode number, in every family and budget. The capture pass starts from the same ten: with the weakest damage (JPEG, budget 0.1) the capture episode's first frame matches training episode e to 0.21 grey levels against 1.99 for a different number. So every evaluation scene was seen in training.",
+  "The paper's validation split is a random 20% of episodes, so every validation scene is also a training scene. Checkpoints are therefore selected on seen scenes.",
+  "The evaluation episodes use the same ten damage parameter draws at every budget (the generator is reset to seed 123 at each budget). The collection episodes use another generator (seed 42 + condition index), so their draws differ between budgets and from the evaluation draws. Rain and dust also place their drops and specks at random on every frame.",
+  "Fingerprint is one condition from budget 0.3 up: the budget only scales the mask and it reaches its floor by 0.5 (results/flag_analyses/corruption_strength.json).",
+  "Ten evaluation episodes per budget. Glare, low light, dust camera and Gaussian noise have zero to three failures in the capture pass, so their AUROC rests on very few episodes.",
+  "The paper's checkpoint rule (lowest validation loss) selects epoch 0 in 7 of the rerun's 9 folds. Results under that rule are reported next to fixed-epoch results; see the 'checkpoints' block of each file."
+ ]
+}

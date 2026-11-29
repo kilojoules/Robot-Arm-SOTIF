@@ -153,6 +153,8 @@ def _evaluate_occlusion(config, policy, image_shape, predictor, output_dir,
         baselines = get_all_baselines()
 
     results = {}
+    cap = {"images": [], "budget": [], "episode": [], "step": [], "params": [],
+           "p_fail": [], "actual_failure": []} if getattr(args, "save_eval_frames", False) else None
 
     for budget in budgets:
         print(f"\n{label} budget={budget:.0%}, "
@@ -176,6 +178,15 @@ def _evaluate_occlusion(config, policy, image_shape, predictor, output_dir,
                 max_p_fail = float(np.max(p_failures))
             else:
                 mean_p_fail = max_p_fail = 0.0
+            if cap is not None and sample_frames:
+                n = len(sample_frames)
+                cap["images"] += list(sample_frames)
+                cap["budget"] += [budget] * n
+                cap["episode"] += [ep] * n
+                cap["step"] += list(range(0, n * args.frame_stride, args.frame_stride))
+                cap["params"] += [np.asarray(params, dtype=np.float32).ravel()] * n
+                cap["p_fail"] += [float(x) for x in np.asarray(p_failures).ravel()]
+                cap["actual_failure"] += [0 if success else 1] * n
 
             ep_result = {
                 "episode": ep,
@@ -220,6 +231,18 @@ def _evaluate_occlusion(config, policy, image_shape, predictor, output_dir,
 
         print(f"  Budget {budget:.0%}: actual SR={actual_sr:.0%}, "
               f"mean predicted P(fail)={mean_pred:.3f}", flush=True)
+
+    if cap is not None and cap["images"]:
+        out = Path(output_dir) / f"eval_frames_{occlusion_type}.npz"
+        np.savez_compressed(str(out),
+                            images=np.asarray(cap["images"], dtype=np.uint8),
+                            budget=np.asarray(cap["budget"], dtype=np.float32),
+                            episode=np.asarray(cap["episode"], dtype=np.int32),
+                            step=np.asarray(cap["step"], dtype=np.int32),
+                            params=np.stack(cap["params"]),
+                            p_fail=np.asarray(cap["p_fail"], dtype=np.float32),
+                            actual_failure=np.asarray(cap["actual_failure"], dtype=np.int8))
+        print(f"  saved {len(cap['images'])} evaluation frames -> {out}", flush=True)
 
     return results
 
@@ -454,6 +477,15 @@ def main():
                                  "gaussian_noise", "jpeg", "motion_blur",
                                  "defocus_blur", "dust_camera", "low_light"],
                         help="Corruption types for LOO analysis")
+    parser.add_argument("--save-eval-frames", action="store_true",
+                        help="Save every scored evaluation frame with its corruption "
+                             "params, per-frame P(fail) and episode outcome to "
+                             "<output_dir>/eval_frames_<type>.npz (lossless), so the "
+                             "evaluation can be re-analysed without re-running episodes")
+    parser.add_argument("--loo-folds", type=str, nargs="+", default=None,
+                        help="Only run these held-out folds (subset of --loo-types); "
+                             "lets several processes share one loo_data/ and split "
+                             "the folds. Training still uses all other --loo-types.")
 
     # Stage control
     parser.add_argument("--skip-collect", action="store_true")
@@ -623,7 +655,9 @@ def run_loo(config, policy, image_shape, output_dir, args):
     # --- Stage 2+3: LOO folds ---
     fold_results = []
 
-    for fold_idx, held_out in enumerate(loo_types):
+    folds = [t for t in loo_types if not args.loo_folds or t in args.loo_folds]
+    for held_out in folds:
+        fold_idx = loo_types.index(held_out)
         train_types = [t for t in loo_types if t != held_out]
 
         print(f"\n{'#' * 60}", flush=True)

@@ -14,7 +14,8 @@ if [ ! -d /opt/miniconda ]; then
 fi
 export PATH=/opt/miniconda/bin:$PATH
 
-pip install torch==2.5.1+cu124 torchvision --index-url https://download.pytorch.org/whl/cu124 2>&1 | tail -1
+# cu124 runs on driver 535 via CUDA 12 minor-version compatibility; accelerate is pinned below so it cannot drag in a CUDA-13 torch
+pip install torch==2.5.1+cu124 torchvision==0.20.1+cu124 --index-url https://download.pytorch.org/whl/cu124 2>&1 | tail -1
 pip install "numpy<2" 2>&1 | tail -1
 pip install sapien==2.2.2 gymnasium ruckig 2>&1 | tail -1
 
@@ -27,7 +28,7 @@ pip install -e ManiSkill2_real2sim/ 2>&1 | tail -1
 
 # Runtime deps for InternVLA + SimplerEnv + the safety pipeline (NO jax/tf/octo)
 pip install "transformers==4.52.3" dacite pyyaml cma matplotlib imageio einops websockets \
-    qwen-vl-utils omegaconf accelerate timm transforms3d "setuptools<71" pytest \
+    qwen-vl-utils omegaconf "accelerate<1.2" timm transforms3d "setuptools<71" pytest \
     "opencv-python-headless<4.11" huggingface-hub scipy scikit-learn mediapy \
     sentencepiece protobuf msgpack msgpack-numpy rich draccus jsonlines 2>&1 | tail -1
 # peft/diffusers WITHOUT deps: their python code is available for inference but
@@ -55,6 +56,15 @@ pip install -e camera_occlusion/ --no-deps 2>&1 | tail -1
 [ ! -d project ] && git clone https://github.com/kilojoules/Robot-Arm-SOTIF project
 
 ln -sf /usr/lib/x86_64-linux-gnu/libcuda.so.1 /usr/lib/x86_64-linux-gnu/libcuda.so 2>/dev/null || true
+
+# The nvidia/vulkan:1.3-470 image ships the focal Vulkan loader (1.2.131), which
+# segfaults inside svulkan2 instance creation against a 1.3 ICD (seen on driver
+# 535.129.03, Nov 2026). Drop in a current loader from conda-forge.
+# Replacing only the system libvulkan.so.1 was NOT enough; the renderer only
+# works with the whole prefix (loader + its libstdc++/X11/xcb) ahead on
+# LD_LIBRARY_PATH, so every job script exports LD_LIBRARY_PATH=/opt/vk/lib.
+[ -d /opt/vk ] || conda create -y -q -p /opt/vk -c conda-forge libvulkan-loader > /root/conda_vk.log 2>&1
+export LD_LIBRARY_PATH=/opt/vk/lib:${LD_LIBRARY_PATH:-}
 pip install "numpy<2" 2>&1 | tail -1   # reassert after any bumps
 
 echo "=== nvidia-cuda pip wheels present? (these break svulkan2) ==="
@@ -69,6 +79,7 @@ from simpler_env.utils.env.observation_utils import get_image_from_maniskill2_ob
 env=simpler_env.make('google_robot_pick_coke_can'); obs,_=env.reset()
 img=get_image_from_maniskill2_obs_dict(env,obs)
 print('SLIM_SIMPLER_RENDER_OK', img.shape)
-" 2>&1 | tail -10
-grep -q SLIM_SIMPLER_RENDER_OK /root/slim_setup.log && touch /root/SLIM_RENDER_OK || touch /root/SLIM_RENDER_FAIL
+" > /root/render_test.log 2>&1
+tail -10 /root/render_test.log
+grep -q SLIM_SIMPLER_RENDER_OK /root/render_test.log && touch /root/SLIM_RENDER_OK || touch /root/SLIM_RENDER_FAIL
 echo DONE_MARKER
