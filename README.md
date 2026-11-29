@@ -72,7 +72,7 @@ Means over the three seeds. The flag catches every fingerprint failure, and it d
 
 ### Known and unknown families (Table 3)
 
-Here the test episodes' starting positions are also held out of training, so the values differ a little from Table 1.
+Here the test episodes' starting positions are also held out of training, so the values differ a little from Table 1. The monitors for this table are retrained on stored backbone features for one epoch, without a validation split.
 
 | Family | Failed episodes | Known: monitor | Known: distance | Unknown: monitor | Unknown: distance |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -140,6 +140,8 @@ So which families cause no failure at all depends on the run. The file and folde
 **Two "frozen" treatments are stored.** `frozen_evalbn` is the paper's frozen monitor: the backbone's weights and the running averages of its normalization layers are both fixed. In `frozen`, the weights are fixed but the running averages update during training, which is what the simulation pipeline's own trainer does. That variant is not used in the paper. On held-out fingerprints it reaches an AUROC of 0.73 after one epoch, against 0.91 for the paper's monitor. Rain and defocus blur are about the same.
 
 **Two ways of scoring the distance are stored.** The threshold comes from the training images' own scores, each compared only with training images from other starting positions. The paper compares an evaluation image with all training images (`as_is` in `flag_distance_to_training.json`). The alternative also leaves out training images with the evaluation image's starting position (`primary`). With it, the flag alone catches 50 failures with 81 false positives (the paper: 49 and 78), and the combined system catches 52 with 91 (the paper: 52 and 88). The flag fields inside `fully_frozen_summary*.json` use `primary`. Table 2 and Fig. 6 use `as_is` and come from `gbar/plot_flag_operating_curves_v14.py`.
+
+**Two resize calls.** The monitors of Tables 1 and 2 resize the camera image with OpenCV (`cv2.resize`). The distance score and the monitors of Table 3 resize it with PIL (torchvision `Resize`). The two give slightly different features for the same image. We did not measure the effect on the results.
 
 **Names from earlier drafts.** In the result files, `paper_rule_best_val` is the checkpoint with the lowest validation loss, which the paper calls early stopping. The paper's monitor is the checkpoint `epoch1`.
 
